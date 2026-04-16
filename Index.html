@@ -1,0 +1,1109 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ФармаВита — Аптека</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --sage: #5a7a5a;
+    --sage-light: #7a9e7a;
+    --sage-pale: #c8dcc8;
+    --cream: #f7f3ee;
+    --warm-white: #faf8f5;
+    --charcoal: #2a2a2a;
+    --brown: #7a6050;
+    --gold: #c8a86a;
+    --red: #c84040;
+    --text-muted: #7a7a6a;
+    --border: #e0d8d0;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Jost', sans-serif;
+    background: var(--warm-white);
+    color: var(--charcoal);
+    overflow-x: hidden;
+  }
+
+  /* ─── PAGES ─── */
+  .page { display: none; min-height: 100vh; }
+  .page.active { display: block; }
+
+  /* ─── HEADER ─── */
+  header {
+    position: sticky; top: 0; z-index: 100;
+    background: var(--warm-white);
+    border-bottom: 1px solid var(--border);
+    padding: 0 40px;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    backdrop-filter: blur(10px);
+  }
+
+  .logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-weight: 600;
+    color: var(--sage);
+    letter-spacing: 1px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 10px;
+  }
+  .logo-icon { font-size: 22px; }
+
+  nav { display: flex; gap: 6px; }
+  nav button {
+    background: none; border: none; cursor: pointer;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.5px;
+    color: var(--text-muted);
+    padding: 8px 16px; border-radius: 20px;
+    transition: all 0.2s;
+    text-transform: uppercase;
+  }
+  nav button:hover, nav button.active {
+    background: var(--sage);
+    color: white;
+  }
+
+  .header-actions { display: flex; gap: 8px; align-items: center; }
+  .btn-cart {
+    background: var(--sage); color: white;
+    border: none; cursor: pointer;
+    padding: 9px 20px; border-radius: 20px;
+    font-family: 'Jost', sans-serif;
+    font-size: 13px; font-weight: 500;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .btn-cart:hover { background: var(--sage-light); }
+  .cart-count {
+    background: var(--gold);
+    width: 18px; height: 18px; border-radius: 50%;
+    font-size: 11px; font-weight: 600;
+    display: flex; align-items: center; justify-content: center;
+  }
+
+  /* ─── PAGE 1: HOME ─── */
+  .hero {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 70px);
+    overflow: hidden;
+  }
+  .hero-left {
+    background: var(--sage);
+    padding: 80px 60px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    position: relative; overflow: hidden;
+  }
+  .hero-left::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 400px; height: 400px;
+    background: rgba(255,255,255,0.06);
+    border-radius: 50%;
+  }
+  .hero-left::after {
+    content: '';
+    position: absolute; bottom: -80px; left: -80px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+  }
+  .hero-tag {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 3px; text-transform: uppercase;
+    color: var(--sage-pale);
+    margin-bottom: 24px;
+  }
+  .hero-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 64px; line-height: 1.1;
+    color: white; font-weight: 300;
+    margin-bottom: 24px;
+  }
+  .hero-title em { font-style: italic; color: var(--sage-pale); }
+  .hero-desc {
+    font-size: 15px; line-height: 1.7;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 40px; max-width: 380px;
+  }
+  .hero-btns { display: flex; gap: 12px; flex-wrap: wrap; }
+  .btn-primary {
+    background: white; color: var(--sage);
+    border: none; cursor: pointer;
+    padding: 14px 32px; border-radius: 30px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; font-weight: 600;
+    letter-spacing: 0.5px;
+    transition: all 0.25s;
+  }
+  .btn-primary:hover { background: var(--cream); transform: translateY(-2px); box-shadow: 0 8px 24px rgba(0,0,0,0.15); }
+  .btn-outline-white {
+    background: transparent; color: white;
+    border: 1.5px solid rgba(255,255,255,0.5); cursor: pointer;
+    padding: 14px 32px; border-radius: 30px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; font-weight: 500;
+    transition: all 0.25s;
+  }
+  .btn-outline-white:hover { border-color: white; background: rgba(255,255,255,0.1); }
+
+  .hero-right {
+    background: var(--cream);
+    padding: 60px 60px 60px 40px;
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 20px;
+  }
+  .hero-cards { display: flex; flex-direction: column; gap: 16px; }
+  .mini-card {
+    background: white;
+    border-radius: 16px; padding: 20px 24px;
+    display: flex; align-items: center; gap: 18px;
+    border: 1px solid var(--border);
+    transition: all 0.25s; cursor: pointer;
+    animation: slideIn 0.5s ease backwards;
+  }
+  .mini-card:hover { transform: translateX(6px); box-shadow: 0 6px 20px rgba(0,0,0,0.06); }
+  .mini-card:nth-child(2) { animation-delay: 0.1s; }
+  .mini-card:nth-child(3) { animation-delay: 0.2s; }
+  .mini-card:nth-child(4) { animation-delay: 0.3s; }
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+  .card-icon {
+    width: 50px; height: 50px; border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .card-icon.green { background: #e8f5e8; }
+  .card-icon.blue { background: #e8f0f8; }
+  .card-icon.orange { background: #fdf0e0; }
+  .card-icon.pink { background: #fde8e8; }
+  .card-text h4 { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+  .card-text p { font-size: 12px; color: var(--text-muted); line-height: 1.4; }
+
+  .stats-row {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 16px; margin-top: 10px;
+  }
+  .stat-item {
+    text-align: center; padding: 18px;
+    background: white; border-radius: 14px;
+    border: 1px solid var(--border);
+  }
+  .stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 600;
+    color: var(--sage); line-height: 1;
+    display: block; margin-bottom: 4px;
+  }
+  .stat-label { font-size: 11px; color: var(--text-muted); letter-spacing: 0.5px; }
+
+  /* ─── PAGE 2: CATALOG ─── */
+  .page-header {
+    background: var(--sage);
+    padding: 60px 60px 50px;
+    position: relative; overflow: hidden;
+  }
+  .page-header::before {
+    content: ''; position: absolute;
+    top: -60px; right: -60px;
+    width: 300px; height: 300px;
+    background: rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .page-header h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: white; margin-bottom: 8px;
+  }
+  .page-header p { color: rgba(255,255,255,0.7); font-size: 15px; }
+
+  .catalog-layout {
+    display: grid; grid-template-columns: 260px 1fr;
+    gap: 0; min-height: calc(100vh - 200px);
+  }
+  .sidebar {
+    background: var(--cream);
+    padding: 30px 24px;
+    border-right: 1px solid var(--border);
+  }
+  .sidebar h3 {
+    font-size: 11px; font-weight: 600;
+    letter-spacing: 2px; text-transform: uppercase;
+    color: var(--text-muted); margin-bottom: 14px;
+  }
+  .filter-list { list-style: none; margin-bottom: 30px; }
+  .filter-list li {
+    padding: 9px 14px;
+    border-radius: 10px; cursor: pointer;
+    font-size: 14px; color: var(--charcoal);
+    display: flex; justify-content: space-between; align-items: center;
+    transition: all 0.15s;
+  }
+  .filter-list li:hover, .filter-list li.active {
+    background: var(--sage); color: white;
+  }
+  .filter-count {
+    font-size: 11px; opacity: 0.7;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 7px; border-radius: 10px;
+  }
+  .filter-list li:not(.active) .filter-count {
+    background: var(--border); color: var(--text-muted);
+  }
+
+  .search-bar {
+    display: flex; gap: 0;
+    background: var(--cream);
+    padding: 20px 60px;
+    border-bottom: 1px solid var(--border);
+  }
+  .search-bar input {
+    flex: 1; padding: 12px 20px;
+    border: 1.5px solid var(--border); border-right: none;
+    border-radius: 10px 0 0 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; background: white;
+    outline: none;
+  }
+  .search-bar input:focus { border-color: var(--sage-light); }
+  .search-bar button {
+    background: var(--sage); color: white;
+    border: none; cursor: pointer;
+    padding: 12px 24px;
+    border-radius: 0 10px 10px 0;
+    font-size: 16px;
+  }
+
+  .products-grid {
+    padding: 30px;
+    display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 20px; align-content: start;
+  }
+  .product-card {
+    background: white; border-radius: 16px;
+    border: 1px solid var(--border);
+    overflow: hidden; transition: all 0.25s;
+    cursor: pointer;
+  }
+  .product-card:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(0,0,0,0.08); }
+  .product-img {
+    height: 140px; background: var(--cream);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 48px; position: relative;
+  }
+  .product-badge {
+    position: absolute; top: 10px; right: 10px;
+    font-size: 10px; font-weight: 700;
+    letter-spacing: 0.5px; padding: 3px 8px;
+    border-radius: 6px; text-transform: uppercase;
+  }
+  .badge-rx { background: #fde8e8; color: var(--red); }
+  .badge-new { background: #e8f5e8; color: var(--sage); }
+  .badge-sale { background: #fdf0e0; color: var(--brown); }
+
+  .product-info { padding: 16px; }
+  .product-info h4 { font-size: 14px; font-weight: 600; margin-bottom: 4px; line-height: 1.3; }
+  .product-info .dosage { font-size: 12px; color: var(--text-muted); margin-bottom: 10px; }
+  .product-footer { display: flex; align-items: center; justify-content: space-between; }
+  .price { font-size: 17px; font-weight: 600; color: var(--sage); }
+  .price-old { font-size: 12px; color: var(--text-muted); text-decoration: line-through; display: block; }
+  .btn-add {
+    background: var(--sage); color: white;
+    border: none; cursor: pointer;
+    width: 32px; height: 32px; border-radius: 8px;
+    font-size: 18px; display: flex;
+    align-items: center; justify-content: center;
+    transition: all 0.2s;
+  }
+  .btn-add:hover { background: var(--sage-light); transform: scale(1.1); }
+
+  /* ─── PAGE 3: SERVICES ─── */
+  .services-hero {
+    background: linear-gradient(135deg, var(--cream) 0%, #e8f0e8 100%);
+    padding: 80px 60px;
+    text-align: center;
+  }
+  .services-hero h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px; font-weight: 300;
+    color: var(--charcoal); margin-bottom: 16px;
+  }
+  .services-hero p { font-size: 16px; color: var(--text-muted); max-width: 500px; margin: 0 auto; }
+
+  .services-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 0; border-top: 1px solid var(--border);
+  }
+  .service-item {
+    padding: 50px 40px;
+    border-right: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    transition: all 0.25s; cursor: pointer;
+    position: relative; overflow: hidden;
+  }
+  .service-item::before {
+    content: ''; position: absolute;
+    bottom: 0; left: 0; right: 0; height: 3px;
+    background: var(--sage);
+    transform: scaleX(0); transition: transform 0.25s;
+  }
+  .service-item:hover::before { transform: scaleX(1); }
+  .service-item:hover { background: var(--cream); }
+  .service-icon { font-size: 40px; margin-bottom: 20px; display: block; }
+  .service-item h3 {
+    font-size: 18px; font-weight: 600;
+    margin-bottom: 12px; color: var(--charcoal);
+  }
+  .service-item p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+  .service-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    margin-top: 20px; font-size: 13px;
+    color: var(--sage); font-weight: 600;
+    text-decoration: none;
+  }
+
+  .consultation-banner {
+    background: var(--sage);
+    padding: 60px;
+    display: grid; grid-template-columns: 1fr auto;
+    align-items: center; gap: 40px;
+  }
+  .consultation-banner h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300;
+    color: white; margin-bottom: 10px;
+  }
+  .consultation-banner p { color: rgba(255,255,255,0.75); font-size: 15px; }
+
+  /* ─── PAGE 4: ABOUT ─── */
+  .about-split {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 70px);
+  }
+  .about-left {
+    background: var(--charcoal);
+    padding: 80px 60px;
+    display: flex; flex-direction: column;
+    justify-content: center; position: relative;
+    overflow: hidden;
+  }
+  .about-left::before {
+    content: ''; position: absolute;
+    top: 40px; left: 40px;
+    width: 200px; height: 200px;
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 50%;
+  }
+  .about-left::after {
+    content: ''; position: absolute;
+    bottom: 40px; right: 40px;
+    width: 150px; height: 150px;
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 50%;
+  }
+  .year-badge {
+    display: inline-block;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 80px; font-weight: 300;
+    color: rgba(255,255,255,0.1);
+    line-height: 1; margin-bottom: 20px;
+  }
+  .about-left h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 300;
+    color: white; line-height: 1.2;
+    margin-bottom: 24px;
+  }
+  .about-left p {
+    font-size: 15px; line-height: 1.8;
+    color: rgba(255,255,255,0.65);
+    margin-bottom: 16px;
+  }
+
+  .about-right {
+    padding: 80px 60px;
+    background: var(--warm-white);
+    display: flex; flex-direction: column;
+    justify-content: center; gap: 30px;
+  }
+  .value-item {
+    display: flex; gap: 20px; align-items: flex-start;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+  }
+  .value-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .value-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 600;
+    color: var(--sage-pale); line-height: 1;
+    min-width: 50px;
+  }
+  .value-item h4 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .value-item p { font-size: 14px; color: var(--text-muted); line-height: 1.7; }
+
+  .team-section {
+    background: var(--cream);
+    padding: 60px;
+  }
+  .team-section h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 40px; font-weight: 300;
+    color: var(--charcoal); margin-bottom: 40px;
+    text-align: center;
+  }
+  .team-grid {
+    display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px;
+  }
+  .team-card {
+    background: white; border-radius: 16px;
+    padding: 30px 24px; text-align: center;
+    border: 1px solid var(--border);
+  }
+  .team-avatar {
+    width: 70px; height: 70px; border-radius: 50%;
+    background: var(--sage); color: white;
+    font-size: 28px; display: flex;
+    align-items: center; justify-content: center;
+    margin: 0 auto 16px;
+  }
+  .team-card h4 { font-size: 15px; font-weight: 600; margin-bottom: 4px; }
+  .team-card p { font-size: 12px; color: var(--text-muted); }
+
+  /* ─── PAGE 5: CONTACTS ─── */
+  .contacts-layout {
+    display: grid; grid-template-columns: 1fr 1fr;
+    min-height: calc(100vh - 70px);
+  }
+  .contacts-left {
+    padding: 70px 60px;
+    background: var(--warm-white);
+  }
+  .contacts-left h1 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 50px; font-weight: 300;
+    color: var(--charcoal); margin-bottom: 12px;
+  }
+  .contacts-left > p {
+    font-size: 15px; color: var(--text-muted);
+    margin-bottom: 40px; line-height: 1.6;
+  }
+
+  .contact-block {
+    display: flex; gap: 18px;
+    margin-bottom: 30px;
+    padding-bottom: 30px;
+    border-bottom: 1px solid var(--border);
+  }
+  .contact-block:last-of-type { border-bottom: none; }
+  .contact-icon-wrap {
+    width: 48px; height: 48px; border-radius: 12px;
+    background: var(--sage); color: white;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .contact-block h4 { font-size: 13px; font-weight: 600; letter-spacing: 0.5px; text-transform: uppercase; color: var(--text-muted); margin-bottom: 6px; }
+  .contact-block p { font-size: 15px; color: var(--charcoal); line-height: 1.6; }
+
+  .contacts-right {
+    background: var(--sage);
+    padding: 70px 60px;
+    display: flex; flex-direction: column;
+    justify-content: center;
+  }
+  .contacts-right h2 {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 36px; font-weight: 300;
+    color: white; margin-bottom: 30px;
+  }
+  .form-group { margin-bottom: 18px; }
+  .form-group label {
+    display: block; font-size: 12px;
+    font-weight: 500; letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.7);
+    margin-bottom: 8px;
+  }
+  .form-group input, .form-group textarea, .form-group select {
+    width: 100%; padding: 13px 18px;
+    background: rgba(255,255,255,0.12);
+    border: 1.5px solid rgba(255,255,255,0.2);
+    border-radius: 10px; color: white;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.4); }
+  .form-group input:focus, .form-group textarea:focus, .form-group select:focus {
+    border-color: rgba(255,255,255,0.5);
+    background: rgba(255,255,255,0.15);
+  }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-group select option { background: var(--sage); color: white; }
+  .btn-submit {
+    width: 100%; padding: 15px;
+    background: white; color: var(--sage);
+    border: none; border-radius: 10px;
+    font-family: 'Jost', sans-serif;
+    font-size: 14px; font-weight: 600;
+    cursor: pointer; letter-spacing: 0.5px;
+    transition: all 0.2s; margin-top: 8px;
+  }
+  .btn-submit:hover { background: var(--cream); transform: translateY(-1px); }
+
+  .hours-table {
+    width: 100%; border-collapse: collapse;
+    margin-top: 20px;
+  }
+  .hours-table td {
+    padding: 10px 0; font-size: 14px;
+    border-bottom: 1px solid var(--border);
+  }
+  .hours-table td:first-child { color: var(--text-muted); }
+  .hours-table td:last-child { font-weight: 600; text-align: right; color: var(--sage); }
+  .today-row td { color: var(--charcoal) !important; }
+  .today-badge {
+    font-size: 10px; background: var(--sage);
+    color: white; padding: 2px 7px; border-radius: 8px;
+    margin-left: 6px;
+  }
+
+  /* ─── TOAST ─── */
+  .toast {
+    position: fixed; bottom: 30px; right: 30px;
+    background: var(--charcoal); color: white;
+    padding: 14px 20px; border-radius: 12px;
+    font-size: 14px; opacity: 0; pointer-events: none;
+    transform: translateY(10px);
+    transition: all 0.3s; z-index: 999;
+    display: flex; align-items: center; gap: 8px;
+  }
+  .toast.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: var(--charcoal);
+    padding: 40px 60px;
+    display: grid; grid-template-columns: 1fr 1fr 1fr 1fr;
+    gap: 40px;
+  }
+  .footer-brand .logo { color: var(--sage-pale); font-size: 22px; }
+  .footer-brand p { font-size: 13px; color: rgba(255,255,255,0.45); margin-top: 12px; line-height: 1.6; }
+  footer h5 {
+    font-size: 11px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; color: rgba(255,255,255,0.4);
+    margin-bottom: 14px;
+  }
+  footer ul { list-style: none; }
+  footer ul li {
+    font-size: 13px; color: rgba(255,255,255,0.6);
+    padding: 5px 0; cursor: pointer;
+    transition: color 0.15s;
+  }
+  footer ul li:hover { color: white; }
+  .footer-bottom {
+    background: #1a1a1a;
+    padding: 16px 60px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-bottom p { font-size: 12px; color: rgba(255,255,255,0.3); }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo" onclick="showPage('home')">
+    <span class="logo-icon">🌿</span>ФармаВита
+  </div>
+  <nav>
+    <button onclick="showPage('home')" id="nav-home" class="active">Главная</button>
+    <button onclick="showPage('catalog')" id="nav-catalog">Каталог</button>
+    <button onclick="showPage('services')" id="nav-services">Услуги</button>
+    <button onclick="showPage('about')" id="nav-about">О нас</button>
+    <button onclick="showPage('contacts')" id="nav-contacts">Контакты</button>
+  </nav>
+  <div class="header-actions">
+    <button class="btn-cart" onclick="showCart()">
+      🛒 Корзина
+      <span class="cart-count" id="cart-count">0</span>
+    </button>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════ PAGE 1: HOME -->
+<div class="page active" id="page-home">
+  <div class="hero">
+    <div class="hero-left">
+      <div class="hero-tag">Аптека нового поколения</div>
+      <h1 class="hero-title">
+        Здоровье —<br>
+        <em>это главное</em><br>
+        вложение
+      </h1>
+      <p class="hero-desc">
+        Более 3000 наименований препаратов, профессиональные консультации фармацевтов и быстрая доставка по всему городу.
+      </p>
+      <div class="hero-btns">
+        <button class="btn-primary" onclick="showPage('catalog')">Смотреть каталог</button>
+        <button class="btn-outline-white" onclick="showPage('services')">Наши услуги</button>
+      </div>
+    </div>
+    <div class="hero-right">
+      <div class="hero-cards">
+        <div class="mini-card" onclick="showPage('catalog')">
+          <div class="card-icon green">💊</div>
+          <div class="card-text">
+            <h4>Лекарственные препараты</h4>
+            <p>Рецептурные и безрецептурные. Оригиналы и дженерики.</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="showPage('catalog')">
+          <div class="card-icon blue">🧴</div>
+          <div class="card-text">
+            <h4>Уход и косметика</h4>
+            <p>Аптечная косметика, дерматологические средства.</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="showPage('catalog')">
+          <div class="card-icon orange">🌱</div>
+          <div class="card-text">
+            <h4>Витамины и БАДы</h4>
+            <p>Натуральные добавки, витаминные комплексы, омега-3.</p>
+          </div>
+        </div>
+        <div class="mini-card" onclick="showPage('catalog')">
+          <div class="card-icon pink">🩺</div>
+          <div class="card-text">
+            <h4>Медицинские товары</h4>
+            <p>Тонометры, глюкометры, ортопедия, перевязочные.</p>
+          </div>
+        </div>
+      </div>
+      <div class="stats-row">
+        <div class="stat-item">
+          <span class="stat-num">3200+</span>
+          <span class="stat-label">препаратов</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">15 лет</span>
+          <span class="stat-label">на рынке</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-num">98%</span>
+          <span class="stat-label">довольных</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">🌿 ФармаВита</div>
+      <p>Ваша надёжная аптека с 2009 года. Работаем для вашего здоровья.</p>
+    </div>
+    <div>
+      <h5>Навигация</h5>
+      <ul>
+        <li onclick="showPage('catalog')">Каталог препаратов</li>
+        <li onclick="showPage('services')">Услуги</li>
+        <li onclick="showPage('about')">О компании</li>
+        <li onclick="showPage('contacts')">Контакты</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Категории</h5>
+      <ul>
+        <li>Лекарства</li>
+        <li>Витамины</li>
+        <li>Косметика</li>
+        <li>Медтехника</li>
+      </ul>
+    </div>
+    <div>
+      <h5>Контакты</h5>
+      <ul>
+        <li>📞 +7 (495) 123-45-67</li>
+        <li>📧 info@pharmavita.ru</li>
+        <li>📍 ул. Здоровья, 12</li>
+        <li>🕐 Пн–Вс: 8:00–22:00</li>
+      </ul>
+    </div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2024 ФармаВита. Все права защищены.</p>
+    <p>Лицензия ЛО-77-02-012345 от 01.01.2020</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 2: CATALOG -->
+<div class="page" id="page-catalog">
+  <div class="page-header">
+    <h1>Каталог препаратов</h1>
+    <p>Более 3200 наименований в наличии</p>
+  </div>
+
+  <div class="search-bar">
+    <input type="text" id="search-input" placeholder="Найти препарат по названию или действующему веществу..." oninput="filterProducts()">
+    <button>🔍</button>
+  </div>
+
+  <div class="catalog-layout">
+    <div class="sidebar">
+      <h3>Категории</h3>
+      <ul class="filter-list" id="filter-list">
+        <li class="active" onclick="setFilter('all', this)">Все товары <span class="filter-count">3200+</span></li>
+        <li onclick="setFilter('Лекарства', this)">Лекарства <span class="filter-count">1200</span></li>
+        <li onclick="setFilter('Витамины', this)">Витамины <span class="filter-count">380</span></li>
+        <li onclick="setFilter('Косметика', this)">Косметика <span class="filter-count">540</span></li>
+        <li onclick="setFilter('Медтехника', this)">Медтехника <span class="filter-count">210</span></li>
+        <li onclick="setFilter('Детское', this)">Детское <span class="filter-count">290</span></li>
+      </ul>
+
+      <h3>Отпуск</h3>
+      <ul class="filter-list">
+        <li onclick="setRx(false, this)" class="active">Все</li>
+        <li onclick="setRx(false, this)">Без рецепта</li>
+        <li onclick="setRx(true, this)">По рецепту</li>
+      </ul>
+    </div>
+
+    <div class="products-grid" id="products-grid"></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 3: SERVICES -->
+<div class="page" id="page-services">
+  <div class="services-hero">
+    <h1>Наши услуги</h1>
+    <p>Мы заботимся о вашем здоровье на каждом шагу — от консультации до доставки</p>
+  </div>
+
+  <div class="services-grid">
+    <div class="service-item">
+      <span class="service-icon">💬</span>
+      <h3>Консультация фармацевта</h3>
+      <p>Опытные фармацевты помогут подобрать аналог, разъяснят взаимодействие препаратов и рекомендуют оптимальную схему приёма.</p>
+      <a class="service-link" href="#" onclick="showPage('contacts')">Задать вопрос →</a>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🚚</span>
+      <h3>Быстрая доставка</h3>
+      <p>Доставка по городу в течение 2 часов. Экспресс-доставка за 40 минут в радиусе 5 км. Бесплатно при заказе от 1500 ₽.</p>
+      <a class="service-link" href="#">Рассчитать стоимость →</a>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">📋</span>
+      <h3>Проверка рецептов</h3>
+      <p>Принимаем бумажные и электронные рецепты. Проверяем подлинность, отпускаем строго по назначению врача.</p>
+      <a class="service-link" href="#">Узнать подробнее →</a>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">💉</span>
+      <h3>Измерение давления</h3>
+      <p>Бесплатное измерение артериального давления в нашей аптеке без записи. Опытный медработник проведёт процедуру.</p>
+      <a class="service-link" href="#">Прийти в аптеку →</a>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">📦</span>
+      <h3>Резервирование товара</h3>
+      <p>Забронируйте нужный препарат онлайн или по телефону. Держим резерв 24 часа. Удобно при срочной необходимости.</p>
+      <a class="service-link" href="#">Забронировать →</a>
+    </div>
+    <div class="service-item">
+      <span class="service-icon">🎁</span>
+      <h3>Программа лояльности</h3>
+      <p>Накапливайте бонусные баллы с каждой покупки. 1 балл = 1 рубль. Дополнительные скидки в день рождения и для пенсионеров.</p>
+      <a class="service-link" href="#">Получить карту →</a>
+    </div>
+  </div>
+
+  <div class="consultation-banner">
+    <div>
+      <h2>Нужна консультация врача?</h2>
+      <p>Мы сотрудничаем с клиниками города и можем записать вас на приём к нужному специалисту.</p>
+    </div>
+    <button class="btn-primary" onclick="showPage('contacts')">Связаться с нами</button>
+  </div>
+
+  <footer>
+    <div class="footer-brand">
+      <div class="logo">🌿 ФармаВита</div>
+      <p>Ваша надёжная аптека с 2009 года.</p>
+    </div>
+    <div><h5>Услуги</h5><ul><li>Консультация</li><li>Доставка</li><li>Резервирование</li><li>Бонусная карта</li></ul></div>
+    <div><h5>Каталог</h5><ul><li onclick="showPage('catalog')">Лекарства</li><li onclick="showPage('catalog')">Витамины</li><li onclick="showPage('catalog')">Косметика</li></ul></div>
+    <div><h5>Контакты</h5><ul><li>📞 +7 (495) 123-45-67</li><li>📍 ул. Здоровья, 12</li><li>🕐 8:00–22:00</li></ul></div>
+  </footer>
+  <div class="footer-bottom">
+    <p>© 2024 ФармаВита</p><p>Лицензия ЛО-77-02-012345</p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 4: ABOUT -->
+<div class="page" id="page-about">
+  <div class="about-split">
+    <div class="about-left">
+      <span class="year-badge">2009</span>
+      <h2>Здоровье людей — наша главная цель</h2>
+      <p>ФармаВита была основана в 2009 году командой опытных фармацевтов с одной целью: сделать качественные лекарства доступными каждому.</p>
+      <p>За 15 лет работы мы открыли 7 аптек по всему городу, запустили службу доставки и создали команду из более чем 60 профессионалов.</p>
+      <p>Каждый день мы помогаем тысячам людей оставаться здоровыми — и это наша главная награда.</p>
+    </div>
+    <div class="about-right">
+      <div class="value-item">
+        <div class="value-num">01</div>
+        <div>
+          <h4>Качество без компромиссов</h4>
+          <p>Все препараты поступают напрямую от сертифицированных производителей и дистрибьюторов. Строгий контроль условий хранения.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">02</div>
+        <div>
+          <h4>Доступные цены</h4>
+          <p>Мы работаем с ведущими дистрибьюторами и передаём экономию покупателям. Наши цены ниже рыночных на 10–20%.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">03</div>
+        <div>
+          <h4>Профессиональная команда</h4>
+          <p>Все наши фармацевты имеют высшее фармацевтическое образование и регулярно проходят повышение квалификации.</p>
+        </div>
+      </div>
+      <div class="value-item">
+        <div class="value-num">04</div>
+        <div>
+          <h4>Открытость и честность</h4>
+          <p>Мы всегда расскажем о более дешёвом аналоге и не будем навязывать дорогие препараты без показаний.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="team-section">
+    <h2>Наша команда</h2>
+    <div class="team-grid">
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚕️</div>
+        <h4>Елена Смирнова</h4>
+        <p>Главный фармацевт</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍⚕️</div>
+        <h4>Игорь Петров</h4>
+        <p>Провизор, к.фарм.н.</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👩‍⚕️</div>
+        <h4>Анна Козлова</h4>
+        <p>Специалист по БАД</p>
+      </div>
+      <div class="team-card">
+        <div class="team-avatar">👨‍⚕️</div>
+        <h4>Дмитрий Волков</h4>
+        <p>Медицинский советник</p>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand"><div class="logo">🌿 ФармаВита</div><p>Ваша надёжная аптека с 2009 года.</p></div>
+    <div><h5>Компания</h5><ul><li>О нас</li><li>Команда</li><li>Вакансии</li><li>Лицензии</li></ul></div>
+    <div><h5>Услуги</h5><ul><li onclick="showPage('services')">Консультации</li><li onclick="showPage('services')">Доставка</li><li onclick="showPage('catalog')">Каталог</li></ul></div>
+    <div><h5>Контакты</h5><ul><li>📞 +7 (495) 123-45-67</li><li>📍 ул. Здоровья, 12</li><li>🕐 8:00–22:00</li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2024 ФармаВита</p><p>Лицензия ЛО-77-02-012345</p></div>
+</div>
+
+<!-- ═══════════════════════════════════════ PAGE 5: CONTACTS -->
+<div class="page" id="page-contacts">
+  <div class="contacts-layout">
+    <div class="contacts-left">
+      <h1>Свяжитесь с нами</h1>
+      <p>Мы рады ответить на ваши вопросы о препаратах, ценах и услугах аптеки</p>
+
+      <div class="contact-block">
+        <div class="contact-icon-wrap">📍</div>
+        <div>
+          <h4>Адрес</h4>
+          <p>ул. Здоровья, 12, Москва<br>ст. м. Парк Культуры, 5 мин. пешком</p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon-wrap">📞</div>
+        <div>
+          <h4>Телефон</h4>
+          <p>+7 (495) 123-45-67<br>+7 (800) 555-00-11 (бесплатно)</p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon-wrap">📧</div>
+        <div>
+          <h4>Email</h4>
+          <p>info@pharmavita.ru<br>consult@pharmavita.ru</p>
+        </div>
+      </div>
+      <div class="contact-block">
+        <div class="contact-icon-wrap">🕐</div>
+        <div>
+          <h4>Режим работы</h4>
+          <table class="hours-table">
+            <tr><td>Понедельник – Пятница</td><td>8:00 – 22:00</td></tr>
+            <tr><td>Суббота</td><td>9:00 – 21:00</td></tr>
+            <tr class="today-row"><td>Воскресенье <span class="today-badge">сегодня</span></td><td>10:00 – 20:00</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="contacts-right">
+      <h2>Задайте вопрос фармацевту</h2>
+      <div class="form-group">
+        <label>Ваше имя</label>
+        <input type="text" placeholder="Иван Иванов">
+      </div>
+      <div class="form-group">
+        <label>Телефон или email</label>
+        <input type="text" placeholder="+7 (___) ___-__-__">
+      </div>
+      <div class="form-group">
+        <label>Тема обращения</label>
+        <select>
+          <option>Консультация по препарату</option>
+          <option>Наличие и цены</option>
+          <option>Вопрос по доставке</option>
+          <option>Жалоба или предложение</option>
+          <option>Другое</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Сообщение</label>
+        <textarea placeholder="Опишите ваш вопрос..."></textarea>
+      </div>
+      <button class="btn-submit" onclick="submitForm()">Отправить сообщение</button>
+    </div>
+  </div>
+
+  <footer>
+    <div class="footer-brand"><div class="logo">🌿 ФармаВита</div><p>Ваша надёжная аптека с 2009 года.</p></div>
+    <div><h5>Навигация</h5><ul><li onclick="showPage('home')">Главная</li><li onclick="showPage('catalog')">Каталог</li><li onclick="showPage('services')">Услуги</li><li onclick="showPage('about')">О нас</li></ul></div>
+    <div><h5>Наши аптеки</h5><ul><li>ул. Здоровья, 12</li><li>пр. Победы, 45</li><li>ул. Садовая, 8</li><li>б-р Ленина, 22</li></ul></div>
+    <div><h5>Контакты</h5><ul><li>📞 +7 (495) 123-45-67</li><li>📧 info@pharmavita.ru</li><li>📍 ул. Здоровья, 12</li></ul></div>
+  </footer>
+  <div class="footer-bottom"><p>© 2024 ФармаВита</p><p>Лицензия ЛО-77-02-012345</p></div>
+</div>
+
+<!-- TOAST -->
+<div class="toast" id="toast">✓ Добавлено в корзину</div>
+
+<script>
+// ─── NAVIGATION ───
+let currentPage = 'home';
+function showPage(page) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+  document.getElementById('page-' + page).classList.add('active');
+  document.getElementById('nav-' + page).classList.add('active');
+  currentPage = page;
+  window.scrollTo(0, 0);
+  if (page === 'catalog') renderProducts();
+}
+
+// ─── PRODUCTS DATA ───
+const products = [
+  { name: 'Нурофен', dosage: '400 мг, 20 таблеток', price: 320, category: 'Лекарства', emoji: '💊', rx: false, badge: null },
+  { name: 'Аскорбиновая кислота', dosage: 'Витамин C, 500 мг × 30', price: 180, oldPrice: 220, category: 'Витамины', emoji: '🟡', rx: false, badge: 'sale' },
+  { name: 'Тонометр Omron', dosage: 'Автоматический, запястный', price: 3200, category: 'Медтехника', emoji: '🩺', rx: false, badge: 'new' },
+  { name: 'Амоксициллин', dosage: '500 мг, 20 капсул', price: 280, category: 'Лекарства', emoji: '💊', rx: true, badge: 'rx' },
+  { name: 'Omega-3 Solgar', dosage: '1000 мг, 60 капсул', price: 1490, category: 'Витамины', emoji: '🐟', rx: false, badge: null },
+  { name: 'Eucerin крем', dosage: 'Увлажняющий, 75 мл', price: 890, oldPrice: 1050, category: 'Косметика', emoji: '🧴', rx: false, badge: 'sale' },
+  { name: 'Панадол детский', dosage: 'Суспензия, 120 мл', price: 260, category: 'Детское', emoji: '🧪', rx: false, badge: null },
+  { name: 'Глюкометр Accu-Chek', dosage: 'Набор + 10 тест-полосок', price: 2800, category: 'Медтехника', emoji: '🔬', rx: false, badge: 'new' },
+  { name: 'Лоратадин', dosage: '10 мг, 30 таблеток', price: 145, category: 'Лекарства', emoji: '💊', rx: false, badge: null },
+  { name: 'Магний B6', dosage: '48 таблеток', price: 680, category: 'Витамины', emoji: '✨', rx: false, badge: null },
+  { name: 'Vichy Normaderm', dosage: 'Гель очищающий, 200 мл', price: 1150, category: 'Косметика', emoji: '🌊', rx: false, badge: null },
+  { name: 'Називин', dosage: 'Капли назальные, 0.05%', price: 195, category: 'Лекарства', emoji: '💧', rx: false, badge: null },
+];
+
+let currentFilter = 'all';
+let cartCount = 0;
+
+function renderProducts(filtered) {
+  const grid = document.getElementById('products-grid');
+  const list = filtered || products.filter(p =>
+    currentFilter === 'all' || p.category === currentFilter
+  );
+  grid.innerHTML = list.map((p, i) => `
+    <div class="product-card">
+      <div class="product-img">
+        <span style="font-size:50px">${p.emoji}</span>
+        ${p.badge ? `<span class="product-badge badge-${p.badge}">${p.badge === 'rx' ? 'Рецепт' : p.badge === 'new' ? 'Новинка' : 'Скидка'}</span>` : ''}
+      </div>
+      <div class="product-info">
+        <h4>${p.name}</h4>
+        <p class="dosage">${p.dosage}</p>
+        <div class="product-footer">
+          <div>
+            ${p.oldPrice ? `<span class="price-old">${p.oldPrice} ₽</span>` : ''}
+            <span class="price">${p.price} ₽</span>
+          </div>
+          <button class="btn-add" onclick="addToCart('${p.name}')">+</button>
+        </div>
+      </div>
+    </div>
+  `).join('');
+}
+
+function setFilter(cat, el) {
+  currentFilter = cat;
+  document.querySelectorAll('#filter-list li').forEach(li => li.classList.remove('active'));
+  el.classList.add('active');
+  renderProducts();
+}
+
+function filterProducts() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  const filtered = products.filter(p =>
+    (currentFilter === 'all' || p.category === currentFilter) &&
+    (p.name.toLowerCase().includes(q) || p.dosage.toLowerCase().includes(q))
+  );
+  renderProducts(filtered);
+}
+
+function addToCart(name) {
+  cartCount++;
+  document.getElementById('cart-count').textContent = cartCount;
+  showToast(`«${name}» добавлен в корзину`);
+}
+
+function showCart() {
+  showToast(`В корзине: ${cartCount} товар${cartCount === 1 ? '' : cartCount < 5 ? 'а' : 'ов'}`);
+}
+
+function showToast(msg) {
+  const t = document.getElementById('toast');
+  t.textContent = '✓ ' + msg;
+  t.classList.add('show');
+  setTimeout(() => t.classList.remove('show'), 2500);
+}
+
+function submitForm() {
+  showToast('Сообщение отправлено! Ответим в течение 1 часа');
+}
+
+function setRx(val, el) {
+  document.querySelectorAll('.filter-list li').forEach(li => {});
+}
+</script>
+</body>
+</html>
